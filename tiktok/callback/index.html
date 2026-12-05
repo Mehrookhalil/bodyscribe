@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Connecting TikTok | Bodyscribe</title><link rel="stylesheet" href="../../assets/style.css"></head><body>
+<main class="doc" style="text-align:center">
+<img src="../../assets/icon-180.png" alt="" width="96" height="96" style="border-radius:20px;border:2px solid #201e20">
+<h1>Finishing your TikTok connection…</h1>
+<p id="msg">Taking you back to your Bodyscribe studio.</p>
+<p><a id="go" class="btn" href="#">Continue to Bodyscribe</a></p>
+</main>
+<script>
+// TikTok only accepts https redirect addresses. This page passes TikTok's one-time code
+// to the Bodyscribe studio running on this computer. It stores nothing.
+var LOCAL_CALLBACK = "http://localhost:8000/api/oauth/tiktok/callback";
+var target = LOCAL_CALLBACK + window.location.search;
+document.getElementById("go").href = target;
+if (window.location.search.indexOf("state=") !== -1) { window.location.replace(target); }
+else { document.getElementById("msg").textContent = "This page is used while connecting a TikTok account to Bodyscribe."; }
+</script>
+</body></html>
